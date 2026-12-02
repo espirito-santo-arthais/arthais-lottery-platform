@@ -1,156 +1,111 @@
 # Contributing to Arthais Lottery
 
-Thank you for your interest in contributing to the **Arthais Lottery**
-project.\
-This document defines the standards, processes, and expectations for
-contributing to any repository within the Arthais Lottery ecosystem.
+Thank you for your interest in contributing to the **Arthais Lottery** project.  
+This document defines the standards, processes, and expectations for contributing to this monorepo.
 
-By participating, you agree to follow these guidelines to ensure a
-healthy, secure, and sustainable project.
+By participating, you agree to follow these guidelines to ensure a healthy, secure, and sustainable open-source ecosystem.
 
-------------------------------------------------------------------------
+---
 
-## 🌍 Project Philosophy
+## Project Philosophy
 
-Arthais Lottery is designed as a **global, decentralized, and auditable
-lottery infrastructure**, combining DeFi principles, smart contracts,
-and off-chain services.
+Arthais Lottery is designed as a **global, decentralized, and auditable lottery reference protocol**, combining Solana smart contracts, event-driven off-chain microservices, multi-jurisdiction compliance rules, and modern Web/Mobile interfaces.
 
 Our priorities are:
 
--   Transparency
--   Security
--   Technical excellence
--   Long-term sustainability
--   Clear governance
+* Transparency and cryptographic auditability
+* Security-first engineering
+* Technical excellence across all stacks
+* Deterministic financial and tax-withholding logic
+* Clear, open governance
 
-------------------------------------------------------------------------
+---
 
-## 🗣️ Official Language
+## Official Language
 
-**English is the official working language** of the Arthais Lottery
-project.
+**English is the official working language** of the Arthais Lottery project.
 
 All of the following must be conducted in English:
 
--   Documentation
--   Issues and pull requests
--   Code comments
--   Technical discussions
--   Meetings and calls
+* Documentation and Architecture Decision Records (ADRs)
+* Issues and pull requests
+* Commit messages and code comments
+* Technical discussions
 
-This ensures inclusivity and consistency across a global contributor
-base.
+This ensures inclusivity and consistency across a global contributor base.
 
-------------------------------------------------------------------------
+---
 
-## 🧩 Types of Contributions
+## Types of Contributions
 
-We welcome the following types of contributions:
+We welcome contributions across all layers of the monorepo:
 
--   Bug reports and fixes
--   Feature proposals and implementations
--   Documentation improvements
--   Security reviews
--   Test coverage improvements
--   Infrastructure and automation enhancements
+* **On-Chain (`contracts/`):** Solana smart contracts (Rust / Anchor) and program tests
+* **Backend Services (`services/`):** Java (Spring Boot), Go, Python, and Node.js microservices
+* **Frontend Applications (`apps/`):** Web (Next.js) and Mobile (React Native / Expo) clients
+* **Shared Packages (`packages/`):** Event schemas (Kafka), SDKs, and shared types
+* **Infrastructure (`infra/`):** Docker Compose, Kubernetes manifests, CI/CD pipelines, and observability dashboards
+* **Documentation (`docs/`):** Guides, API specifications, and security reviews
 
-Each repository may define additional contribution scopes in its own
-README.
+---
 
-------------------------------------------------------------------------
+## Contribution Workflow
 
-## 🔄 Contribution Workflow
-
-1.  Fork the repository
-2.  Create a feature or fix branch from `main`
-3.  Make your changes following project standards
-4.  Add or update tests when applicable
-5.  Open a Pull Request with a clear description
-6.  Address review feedback promptly
+1. Fork the repository
+2. Create a feature or fix branch from `main` (e.g., `feat/solana-tax-vault`, `fix/kafka-consumer-offset`)
+3. Make your changes following the standards of the affected stack
+4. Add or update unit and integration tests
+5. Ensure all local checks, linters, and test suites pass
+6. Open a Pull Request with a clear description of the changes and motivation
+7. Address review feedback promptly
 
 Pull requests that do not follow this workflow may be rejected.
 
-------------------------------------------------------------------------
+---
 
-## 🧪 Code Quality & Standards
+## Code Quality & Standards
 
 All contributions must:
 
--   Follow the coding standards defined by the repository
--   Include tests where applicable
--   Avoid breaking backward compatibility unless explicitly discussed
--   Maintain deterministic and auditable behavior (especially for
-    financial logic)
+* Follow the idiomatic coding conventions for each language (Rust, Java, Go, Python, TypeScript)
+* Include automated tests for new features and bug fixes
+* Maintain deterministic and auditable behavior (especially for smart contracts, ledger entries, and tax calculation logic)
+* Avoid breaking backward compatibility in Kafka event schemas or public APIs without explicit discussion
+* Never commit secrets, private keys, wallet seed phrases, or real user data
 
-Automated checks must pass before a pull request can be merged.
+Automated CI checks must pass before a pull request can be merged.
 
-------------------------------------------------------------------------
+---
 
-## 👥 Core Contributors
+## Core Contributors & Maintainer Authority
 
-Some contributors may be invited to become **Core Contributors**, which
-may include:
+Consistent, high-quality contributors may be invited to become **Core Contributors**, gaining broader repository access and participation in architectural decisions.
 
--   Broader access to repositories
--   Participation in architectural discussions
--   Higher responsibility for code quality and security
+Project maintainers review pull requests, define technical priorities, enforce contribution standards, and reserve the right to limit or revoke contribution privileges in cases of Code of Conduct violations, security risks, or repeated low-quality submissions.
 
-Core Contributor status is granted at the discretion of the project
-maintainers and may be revoked if expectations are not met.
+---
 
-------------------------------------------------------------------------
+## Conduct & Community Standards
 
-## 🏛️ Maintainer Authority
+All contributors must adhere to the rules defined in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).  
+Harassment, abusive behavior, or bad-faith participation will not be tolerated.
 
-Project maintainers:
+---
 
--   Review and approve or reject pull requests
--   Define technical direction and priorities
--   Enforce contribution standards
--   Moderate discussions and interactions
+## License
 
-Maintainers reserve the right to limit, suspend, or revoke contribution
-privileges in cases of:
+By contributing to Arthais Lottery, you agree that your contributions will be licensed under the project's **MIT License** (see [`LICENSE`](LICENSE)).
 
--   Code of conduct violations
--   Repeated low-quality or harmful contributions
--   Inactivity after commitment
--   Actions that put the project or users at risk
+---
 
-------------------------------------------------------------------------
+## Security Issues
 
-## 🤝 Conduct & Community Standards
+Security vulnerabilities must **not** be reported via public issues or pull requests.  
+Please follow the responsible disclosure instructions in [`SECURITY.md`](SECURITY.md).
 
-All contributors must follow the rules defined in the\
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+---
 
-Harassment, abusive behavior, or bad-faith participation will not be
-tolerated.
+## Final Notes
 
-------------------------------------------------------------------------
-
-## ⚖️ Legal Notice
-
--   Contributions are provided under the license of the respective
-    repository
--   No financial compensation or ownership is implied by contributing
--   Deeper collaboration models, if any, are governed by **separate
-    private agreements**
-
-------------------------------------------------------------------------
-
-## 🔐 Security Issues
-
-Security vulnerabilities must **not** be reported via public issues.
-
-Please follow the instructions in [`SECURITY.md`](SECURITY.md).
-
-------------------------------------------------------------------------
-
-## 🙌 Final Notes
-
-We value contributors who act with professionalism, consistency, and
-respect for the project's long-term vision.
-
-Thank you for helping build the Arthais Lottery ecosystem.
+We value contributors who act with professionalism, rigor, and respect for open-source collaboration.  
+Thank you for helping build Arthais Lottery.

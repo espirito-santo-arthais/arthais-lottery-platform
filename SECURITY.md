@@ -2,126 +2,84 @@
 
 ## Overview
 
-The **Arthais Lottery** ecosystem includes smart contracts, backend
-services, infrastructure components, and automation tooling.\
-Security is a **top priority**, especially due to the financial,
-cryptographic, and decentralized nature of the platform.
+**Arthais Lottery** is a multi-language decentralized lottery protocol and distributed systems architecture comprising Solana smart contracts, off-chain backend microservices, event streaming infrastructure, and Web/Mobile client applications.  
 
-This document describes how to report security vulnerabilities
-responsibly and how they are handled.
+Security is a **top priority**, especially given the cryptographic, deterministic, and cross-border financial logic implemented across the platform.
 
-------------------------------------------------------------------------
+This document outlines supported versions, security boundaries, and responsible vulnerability disclosure procedures.
 
-## 🚨 Reporting a Vulnerability
+---
 
-**Do NOT report security vulnerabilities through public GitHub issues,
-pull requests, or discussions.**
+## Reporting a Vulnerability
 
-If you discover a potential security issue, please follow responsible
-disclosure practices.
+**Do NOT report security vulnerabilities through public GitHub issues, pull requests, or discussions.**
 
-### How to Report
+If you discover a potential security issue, please report it privately using GitHub's **Private Vulnerability Reporting** feature (under the **Security** tab of this repository) or by contacting the repository maintainer directly.
 
-Please report vulnerabilities by contacting the project maintainers
-**privately** using one of the following methods:
+Please include as much of the following information as possible:
 
--   Direct contact with repository maintainers
--   Encrypted communication when possible
--   Clear and detailed description of the issue
+* A clear description of the vulnerability and its potential impact
+* Affected components, packages, or services (e.g., `contracts/`, `services/core-ledger-java`, `apps/mobile`)
+* Step-by-step instructions or a proof-of-concept (PoC) to reproduce the issue
+* Any suggested mitigations or patches (optional)
 
-Your report should include:
+---
 
--   A description of the vulnerability
--   Steps to reproduce the issue (if applicable)
--   Affected components or repositories
--   Potential impact and risk assessment
--   Any suggested mitigations or fixes (optional)
+## Scope of Security Issues
 
-------------------------------------------------------------------------
+Security issues within the scope of this repository include, but are not limited to:
 
-## 🔐 Scope of Security Issues
+### On-Chain / Solana Smart Contracts (`contracts/`)
 
-Security issues may include, but are not limited to:
+* Reentrancy, cross-program invocation (CPI) exploits, or PDA seed collisions
+* Integer overflows, underflows, or precision loss in prize/tax calculations
+* Missing signer or owner validation checks
+* VRF / randomness oracle manipulation
+* Unauthorized access to treasury or tax-escrow vaults
 
-### On-chain / Smart Contracts
+### Off-Chain Microservices & Messaging (`services/` & `packages/`)
 
--   Reentrancy vulnerabilities
--   Integer overflows or underflows
--   Access control flaws
--   Oracle manipulation
--   Economic or incentive exploits
+* Authentication, authorization, or wallet signature verification flaws
+* Ledger reconciliation discrepancies or non-deterministic state transitions
+* Kafka event spoofing, replay attacks, or schema injection
+* SQL/NoSQL injection vulnerabilities
+* Prompt injection or unauthorized data exposure in the audit RAG module
 
-### Off-chain Services
+### Client Applications (`apps/web` & `apps/mobile`)
 
--   Authentication or authorization flaws
--   Data leakage or privacy issues
--   Injection vulnerabilities
--   Misconfigured infrastructure
--   Insecure cryptographic usage
+* Insecure wallet connection handling (Wallet Adapter / Mobile Wallet Adapter)
+* Transaction payload tampering before signing
+* Cross-Site Scripting (XSS) or sensitive data leakage in local storage
 
-### Infrastructure & Automation
+### Infrastructure & Supply Chain (`infra/` & `.github/`)
 
--   CI/CD pipeline compromises
--   Secrets exposure
--   Dependency supply-chain attacks
--   Cloud or container misconfigurations
+* Secrets, API keys, or private key exposure
+* Container, Kubernetes, or CI/CD pipeline misconfigurations
+* Malicious or vulnerable third-party dependencies
 
-------------------------------------------------------------------------
+---
 
-## 🛠️ Response Process
+## Response Process
 
-Once a security report is received:
+Once a private security report is received:
 
-1.  Maintainers will acknowledge receipt of the report
-2.  The issue will be evaluated and triaged
-3.  A fix or mitigation plan will be developed
-4.  A patch will be released when ready
-5.  Public disclosure will occur **after** remediation, when appropriate
+1. **Acknowledgment:** The maintainer will acknowledge receipt of your report within **72 hours**.
+2. **Triage & Assessment:** The issue will be reproduced, evaluated for severity, and assigned a remediation plan.
+3. **Remediation:** A fix or mitigation will be developed and tested privately.
+4. **Disclosure:** A patch will be released, and public disclosure will occur only **after** remediation is complete.
 
-The timeline depends on the severity and complexity of the issue.
+---
 
-------------------------------------------------------------------------
+## Coordinated Disclosure & Safe Harbor
 
-## 🤝 Coordinated Disclosure
+We strongly encourage **coordinated disclosure**. Please allow reasonable time to investigate and resolve the issue before making any public statements.
 
-We strongly encourage **coordinated disclosure**.
+We consider security research conducted in good faith against local environments or public testnets (Solana Devnet/Testnet) in accordance with this policy to be authorized, and we will not pursue legal action against researchers who follow these guidelines.
 
-Please allow maintainers reasonable time to investigate and remediate
-the issue before any public disclosure.
+---
 
-Unauthorized public disclosure of vulnerabilities may result in loss of
-contributor privileges.
+## Final Notes
 
-------------------------------------------------------------------------
-
-## 🏆 Recognition
-
-At this time, the project does not operate a formal bug bounty program.
-
-However, responsible security researchers may be acknowledged in release
-notes or documentation at the discretion of the maintainers.
-
-------------------------------------------------------------------------
-
-## ⚖️ Legal Safe Harbor
-
-We consider security research conducted in good faith, following this
-policy, to be authorized.
-
-We will not pursue legal action against researchers who:
-
--   Follow responsible disclosure
--   Avoid privacy violations
--   Do not exploit vulnerabilities beyond proof-of-concept
--   Do not disrupt production systems
-
-------------------------------------------------------------------------
-
-## 📌 Final Notes
-
-Security is a shared responsibility.
-
-If you are unsure whether an issue is security-related, **err on the
-side of caution and report it privately**.
+If you are unsure whether an issue constitutes a security vulnerability, **err on the side of caution and report it privately**.
 
 Thank you for helping keep the Arthais Lottery ecosystem secure.
