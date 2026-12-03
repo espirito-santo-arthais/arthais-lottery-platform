@@ -43,7 +43,7 @@ Security issues within the scope of this repository include, but are not limited
 * Ledger reconciliation discrepancies or non-deterministic state transitions
 * Kafka event spoofing, replay attacks, or schema injection
 * SQL/NoSQL injection vulnerabilities
-* Prompt injection or unauthorized data exposure in the audit RAG module
+* Unauthorized data exposure or integrity tampering in the statistical audit engine
 
 ### Client Applications (`apps/web` & `apps/mobile`)
 
